@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Hak & Kewajiban dalam Demokrasi — Prodi Ilmu Komputer IAKN Tarutung</title>
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+  /* -------------------- Variables & Reset -------------------- */
+  :root{
+    --primary:#1e3a8a;
+    --accent:#f59e0b;
+    --muted:#6b7280;
+    --card:#ffffff;
+    --bg:#f8fafc;
+    --glass: rgba(255,255,255,0.6);
+  }
+  body.dark{
+    --primary:#60a5fa;
+    --accent:#fbbf24;
+    --muted:#cbd5e1;
+    --card:#111827;
+    --bg:#071027;
+    --glass: rgba(0,0,0,0.5);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    background:var(--bg);
+    color:var(--card) == '#ffffff' ? #111 : #e6eef8;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    transition: background .35s, color .35s;
+    line-height:1.6;
+  }
+
+  /* -------------------- LOADING SCREEN -------------------- */
+  #loading {
+    position:fixed;inset:0;background:linear-gradient(135deg,var(--primary),#0b1226);
+    display:flex;align-items:center;justify-content:center;flex-direction:column;
+    color:white;z-index:9999;
+  }
+  #loading .spinner{
+    width:72px;height:72px;border-radius:50%;
+    border:8px solid rgba(255,255,255,0.12);border-top-color:rgba(255,255,255,0.9);
+    animation:spin 1s linear infinite;margin-bottom:14px;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* -------------------- HEADER / NAV -------------------- */
+  header{
+    position:sticky;top:0;z-index:1200;background:var(--card);backdrop-filter:blur(6px);
+    box-shadow:0 4px 18px rgba(2,6,23,0.06)
+  }
+  .nav{
+    max-width:1150px;margin:0 auto;display:flex;gap:12px;align-items:center;padding:12px;
+    justify-content:space-between;
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{width:56px;height:56px;border-radius:50%;object-fit:cover;
+    animation:float 3s ease-in-out infinite, glow 2.2s ease-in-out infinite alternate;}
+  @keyframes float{50%{transform:translateY(-6px)}}
+  @keyframes glow{from{filter:drop-shadow(0 0 6px rgba(30,58,138,0.4))} to {filter:drop-shadow(0 0 14px rgba(245,158,11,0.6))}}
+  .brand h1{font-size:16px;color:var(--primary);margin:0}
+  .brand p{font-size:11px;color:var(--muted);margin:0}
+
+  nav ul{display:flex;gap:14px;list-style:none;align-items:center;margin-left:16px}
+  nav a{color:var(--primary);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:8px}
+  nav a:hover{background:var(--glass)}
+
+  .actions{display:flex;gap:8px;align-items:center}
+  .btn{
+    background:var(--primary);color:white;padding:8px 12px;border-radius:10px;border:none;
+    cursor:pointer;font-weight:600;display:inline-flex;gap:8px;align-items:center
+  }
+  .icon-btn{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px;border-radius:10px;cursor:pointer}
+   .marquee{
+    width:100%;overflow:hidden;background:linear-gradient(90deg,var(--blue-2),var(--accent));color:var(--text-on-primary);padding:8px 0;
+  }
+  .marquee .inner{display:inline-block;white-space:nowrap;animation:marq 18s linear infinite;font-weight:700}
+  .marquee .inner span{margin-right:40px}
+  @keyframes marq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+
+  /* -------------------- HERO (PARALLAX) -------------------- */
+  .hero{
+    height:70vh;min-height:420px;background-image:url('https://images.unsplash.com/photo-1529107386315-e1a2ed48a620');
+    background-size:cover;background-position:center;background-attachment:fixed;position:relative;
+    display:flex;align-items:center;justify-content:center;color:white;text-align:center;padding:28px;
+  }
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,6,23,0.45),rgba(2,6,23,0.65))}
+  .hero .inner{position:relative;max-width:980px;z-index:2}
+  .hero h2{font-size:36px;margin-bottom:8px;color:var(--accent)}
+  .hero p{color:rgba(255,255,255,0.95);margin-bottom:18px;font-size:18px}
+  .hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+  /* -------------------- LAYOUT -------------------- */
+  .wrap{max-width:1150px;margin:28px auto;padding:0 18px}
+  section.card{background:var(--card);padding:22px;border-radius:12px;margin-bottom:18px;box-shadow:0 6px 20px rgba(2,6,23,0.04)}
+  .row{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+  .col-8{grid-column:span 8}
+  .col-4{grid-column:span 4}
+  @media(max-width:900px){.col-8,.col-4{grid-column:span 12}}
+
+  h3{color:var(--primary);margin-bottom:8px}
+  p.lead{color:var(--muted);margin-bottom:12px}
+
+  ul.check{list-style:none;padding-left:0}
+  ul.check li{padding:6px 0}
+  ul.check li:before{content:"✔";color:var(--accent);display:inline-block;width:18px;margin-right:8px}
+
+  /* -------------------- CARDS GRID -------------------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .feature{padding:14px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.9),var(--card));box-shadow:0 6px 18px rgba(2,6,23,0.04);min-height:110px}
+  .feature h4{margin-bottom:6px;color:var(--primary)}
+  .feature p{font-size:14px;color:var(--muted)}
+
+  /* -------------------- VIDEO GRID -------------------- */
+  .video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+  .yt-card{background:var(--card);border-radius:10px;padding:8px;box-shadow:0 6px 16px rgba(2,6,23,0.05)}
+  .yt-card iframe{width:100%;height:170px;border-radius:8px;border:0}
+
+  /* -------------------- GALLERY -------------------- */
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+  .gallery img{width:100%;height:100px;object-fit:cover;border-radius:8px;cursor:pointer;display:block}
+  /* modal */
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;z-index:1300}
+  .modal .box{max-width:900px;width:92%;border-radius:10px;overflow:hidden;background:transparent}
+  .modal img{width:100%;height:auto;display:block}
+
+  /* -------------------- BACK TO TOP -------------------- */
+  #backTop{position:fixed;right:20px;bottom:20px;background:var(--primary);color:white;padding:12px;border-radius:999px;border:none;display:none;box-shadow:0 8px 30px rgba(2,6,23,0.15);cursor:pointer}
+
+  /* -------------------- FOOTER -------------------- */
+  footer{background:linear-gradient(90deg,#020617, #0b1430);color:white;padding:30px 18px;margin-top:30px}
+  .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;max-width:1150px;margin:0 auto}
+  .social a{margin-right:10px;color:var(--accent);text-decoration:none;font-size:20px}
+
+  /* -------------------- TIMELINE / HISTORY / LAW -------------------- */
+  .timeline{border-left:3px solid rgba(0,0,0,0.06);padding-left:12px}
+  .timeline .item{margin-bottom:18px}
+  .tag{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--glass);font-size:13px;margin-bottom:8px;color:var(--muted)}
+
+  /* -------------------- ANIMATIONS (hidden initial) -------------------- */
+  .reveal{opacity:0;transform:translateY(16px);transition:all .7s cubic-bezier(.2,.9,.3,1)}
+  .reveal.active{opacity:1;transform:translateY(0)}
+  .reveal-left{opacity:0;transform:translateX(-18px);transition:all .7s cubic-bezier(.2,.9,.3,1)}
+  .reveal-left.active{opacity:1;transform:translateX(0)}
+  .reveal-zoom{opacity:0;transform:scale(.95);transition:all .7s cubic-bezier(.2,.9,.3,1)}
+  .reveal-zoom.active{opacity:1;transform:scale(1)}
+
+  /* small tweaks */
+  small.muted{color:var(--muted);display:block;margin-top:6px}
+  .watermark{position:fixed;right:12px;bottom:12px;font-weight:800;color:rgba(0,0,0,0.08);font-size:12px;pointer-events:none;z-index:1400}
+  @media(max-width:520px){.hero h2{font-size:26px}}
+</style>
+</head>
+<body>
+
+<!-- Loading -->
+<div id="loading">
+  <div class="spinner" aria-hidden="true"></div>
+  <div style="color:rgba(255,255,255,0.9);font-weight:600">Memuat — Prodi Ilmu Komputer IAKN Tarutung</div>
+  <small style="color:rgba(255,255,255,0.8);margin-top:8px">Mohon tunggu sebentar...</small>
+</div>
+
+<!-- Header / Nav -->
+<header>
+  <div class="nav">
+    <div class="brand">
+      <img src="iot-logo.png" alt="Logo Prodi" id="logoImg" />
+      <div>
+        <h1>Prodi Ilmu Komputer</h1>
+        <p style="font-size:12px;color:var(--muted)">IAKN Tarutung — Hak & Kewajiban dalam Demokrasi</p>
+      </div>
+    </div>
+
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#hak">Hak</a></li>
+        <li><a href="#kewajiban">Kewajiban</a></li>
+        <li><a href="#sejarah">Sejarah</a></li>
+        <li><a href="#tokoh">Tokoh</a></li>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#promosi">Promosi</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <button class="icon-btn" id="toggleAuto">AutoMode</button>
+      <button class="btn" id="toggleDark"><i class="fa fa-moon"></i> Mode</button>
+    </div>
+  </div>
+</header>
+
+<!-- Parallax Hero -->
+<section class="hero" id="beranda">
+  <div class="inner">
+    <h2 class="reveal-zoom">Hak & Kewajiban dalam Demokrasi</h2>
+    <p class="lead reveal">Panduan hak asasi warga & kewajiban untuk menjaga sistem demokrasi — dibungkus pendidikan dan promosi Prodi Ilmu Komputer IAKN Tarutung.</p>
+
+    <div class="cta">
+      <a class="btn reveal" href="#promosi"><i class="fa fa-graduation-cap"></i> Kenali Prodi</a>
+      <a class="btn reveal" href="#video"><i class="fa fa-video"></i> Tonton Video</a>
+    </div>
+    <small style="display:block;margin-top:12px;color:rgba(255,255,255,0.9)">Dibuat oleh: Rebekha, Rejeki, Reindward, Shelin, Fandi</small>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <!-- Intro + Video Beranda -->
+  <section class="card reveal">
+    <div class="row" style="align-items:center">
+      <div class="col-8">
+        <h3>Selamat datang</h3>
+        <p class="lead">Website ini merupakan karya mahasiswa Prodi Ilmu Komputer IAKN Tarutung yang bertujuan memberikan edukasi tentang hak dan kewajiban dalam demokrasi serta memperkenalkan Prodi dan fasilitasnya.</p>
+
+        <p><strong>Apa yang akan kamu dapatkan?</strong></p>
+        <ul class="check">
+          <li>Materi ringkas hak & kewajiban</li>
+          <li>Sejarah & tokoh demokrasi</li>
+          <li>Video pendidikan & promosi Prodi</li>
+          <li>Galeri & informasi pendaftaran</li>
+        </ul>
+      </div>
+
+      <div class="col-4">
+        <h4>Video Pengantar</h4>
+        <!-- Replace data-youtube value with your youtube id (e.g. dQw4w9WgXcQ) -->
+        <div class="yt-card">
+          <iframe id="heroVideo" src="https://www.youtube.com/embed/VIDEO_ID_1" title="Video Pengantar" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <small class="muted">Ganti video ini dengan link YouTube Anda (edit atribut src).</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hak -->
+  <section id="hak" class="card reveal-left">
+    <h3>Hak Demokratis</h3>
+    <p class="lead">Hak-hak dasar yang dimiliki warga negara dalam negara demokrasi untuk kehidupan politik, sosial, dan ekonomi.</p>
+
+    <div class="grid">
+      <div class="feature">
+        <h4><i class="fa fa-vote-yea"></i> Hak Memilih & Dipilih</h4>
+        <p>Setiap warga berhak berpartisipasi dalam pemilihan umum secara bebas dan adil.</p>
+      </div>
+
+      <div class="feature">
+        <h4><i class="fa fa-comments"></i> Kebebasan Berpendapat</h4>
+        <p>Hak untuk mengeluarkan pendapat secara damai tanpa takut represi.</p>
+      </div>
+
+      <div class="feature">
+        <h4><i class="fa fa-users"></i> Hak Berkumpul</h4>
+        <p>Hak untuk berkumpul, berserikat, dan berorganisasi demi tujuan damai.</p>
+      </div>
+
+      <div class="feature">
+        <h4><i class="fa fa-book"></i> Hak Akses Informasi</h4>
+        <p>Hak untuk mendapatkan informasi yang benar dan dapat dipercaya.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kewajiban -->
+  <section id="kewajiban" class="card reveal">
+    <h3>Kewajiban Warga Negara</h3>
+    <p class="lead">Tanggung jawab yang harus dipenuhi agar demokrasi berjalan sehat.</p>
+
+    <div class="grid">
+      <div class="feature">
+        <h4><i class="fa fa-landmark"></i> Menghormati Hukum</h4>
+        <p>Taati peraturan dan undang-undang yang berlaku.</p>
+      </div>
+
+      <div class="feature">
+        <h4><i class="fa fa-flag"></i> Menjaga Persatuan</h4>
+        <p>Mengutamakan persatuan nasional di atas kepentingan pribadi atau kelompok.</p>
+      </div>
+
+      <div class="feature">
+        <h4><i class="fa fa-handshake-angle"></i> Berpartisipasi</h4>
+        <p>Ikut serta dalam proses demokrasi seperti pemilu, diskusi publik, dan kegiatan masyarakat.</p>
+      </div>
+
+      <div class="feature">
+        <h4><i class="fa fa-scale-balanced"></i> Menegakkan Keadilan</h4>
+        <p>Bertindak adil dan tidak diskriminatif dalam interaksi sosial.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sejarah -->
+  <section id="sejarah" class="card reveal-left">
+    <h3>Sejarah Singkat Demokrasi</h3>
+    <p class="lead">Ringkasan singkat bagaimana gagasan demokrasi berkembang dari masa ke masa.</p>
+
+    <div class="timeline">
+      <div class="item">
+        <div class="tag">Athena, Yunani (500 SM)</div>
+        <p><strong>Demokrasi awal:</strong> warga berpartisipasi langsung dalam pengambilan keputusan.</p>
+      </div>
+
+      <div class="item">
+        <div class="tag">Abad Pertengahan & Pencerahan</div>
+        <p><strong>Pencerahan:</strong> ide hak asasi dan pemerintahan berbasis hukum mulai berkembang.</p>
+      </div>
+
+      <div class="item">
+        <div class="tag">Era Modern</div>
+        <p><strong>Demokrasi perwakilan:</strong> sistem pemilihan wakil rakyat, pemilu, dan konstitusi.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tokoh -->
+  <section id="tokoh" class="card reveal">
+    <h3>Tokoh Demokrasi Dunia & Nasional</h3>
+    <div class="grid">
+      <div class="feature"><h4>Abraham Lincoln</h4><p>Advokat demokrasi representatif dan persatuan nasional (AS).</p></div>
+      <div class="feature"><h4>Nelson Mandela</h4><p>Pejuang anti-apartheid & simbol rekonsiliasi (Afrika Selatan).</p></div>
+      <div class="feature"><h4>Soekarno</h4><p>Proklamator Indonesia, peranan penting dalam sejarah bangsa.</p></div>
+      <div class="feature"><h4>Mohammad Hatta</h4><p>Tokoh berdirinya negara serta pemikiran demokrasi Indonesia.</p></div>
+    </div>
+  </section>
+
+  <!-- UU & Dasar Hukum -->
+  <section id="uu" class="card reveal-left">
+    <h3>UU & Dasar Hukum</h3>
+    <p class="lead">Beberapa dasar hukum yang mendukung praktik demokrasi di Indonesia:</p>
+    <ul>
+      <li><strong>UUD 1945</strong> — Menjamin hak-hak warga negara.</li>
+      <li><strong>UU Pemilu</strong> — Aturan teknis pelaksanaan pemilu.</li>
+      <li><strong>UU Informasi & Transaksi Elektronik</strong> — Regulasi ruang digital.</li>
+    </ul>
+    <small class="muted">Catatan: untuk rujukan resmi gunakan sumber pemerintah / lembaga hukum.</small>
+  </section>
+
+  <!-- Video Grid -->
+  <section id="video" class="card reveal-zoom">
+    <h3>Galeri Video Pendidikan & Promosi Prodi</h3>
+    <p class="lead">Klik untuk menonton — ganti atribut data-youtube dengan ID video YouTube kamu.</p>
+
+    <div class="video-grid">
+      <div class="yt-card">
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID_1" title="Video 1" allowfullscreen></iframe>
+        <small class="muted">Video Pengantar Prodi</small>
+      </div>
+      <div class="yt-card">
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID_2" title="Video 2" allowfullscreen></iframe>
+        <small class="muted">Kuliah tamu / seminar</small>
+      </div>
+      <div class="yt-card">
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID_3" title="Video 3" allowfullscreen></iframe>
+        <small class="muted">Demo lab & kegiatan mahasiswa</small>
+      </div>
+      <div class="yt-card">
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID_4" title="Video 4" allowfullscreen></iframe>
+        <small class="muted">Testimoni alumni</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promosi Prodi -->
+  <section id="promosi" class="card reveal">
+    <h3>Promosi — Prodi Ilmu Komputer IAKN Tarutung</h3>
+    <p class="lead">Mengapa memilih Prodi Ilmu Komputer IAKN Tarutung?</p>
+
+    <div class="row" style="align-items:center">
+      <div class="col-8">
+        <ul class="check">
+          <li>Kurikulum up-to-date: AI, IoT, Cybersecurity, Data Science</li>
+          <li>Dosen berpengalaman & berjejaring industri</li>
+          <li>Fasilitas: lab modern, server, alat IoT, ruang kolaborasi</li>
+          <li>Program magang dan kerjasama industri</li>
+          <li>Pendekatan karakter: integritas & nilai-nilai Kristiani</li>
+        </ul>
+        <p>Info pendaftaran & beasiswa: hubungi email resmi prodi atau kunjungi kampus untuk tur fasilitas.</p>
+      </div>
+      <div class="col-4">
+        <div style="background:linear-gradient(180deg,var(--primary),#12346b);padding:14px;border-radius:12px;color:white">
+          <h4>Open House</h4>
+          <p>Jadwal kunjungan & demo lab tiap bulan — daftar melalui email.</p>
+          <a class="btn" href="#kontak" style="display:inline-block;margin-top:8px">Hubungi Prodi</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="galeri" class="card reveal-left">
+    <h3>Galeri Foto</h3>
+    <p class="lead">Foto kegiatan mahasiswa, lab, dan acara Prodi.</p>
+    <div class="gallery">
+      <!-- use your own images; these are placeholders -->
+      <img src="https://picsum.photos/id/1015/600/400" alt="gal1" data-full="https://picsum.photos/id/1015/1200/800">
+      <img src="https://picsum.photos/id/1016/600/400" alt="gal2" data-full="https://picsum.photos/id/1016/1200/800">
+      <img src="https://picsum.photos/id/1025/600/400" alt="gal3" data-full="https://picsum.photos/id/1025/1200/800">
+      <img src="https://picsum.photos/id/1027/600/400" alt="gal4" data-full="https://picsum.photos/id/1027/1200/800">
+      <img src="https://picsum.photos/id/1035/600/400" alt="gal5" data-full="https://picsum.photos/id/1035/1200/800">
+      <img src="https://picsum.photos/id/1037/600/400" alt="gal6" data-full="https://picsum.photos/id/1037/1200/800">
+    </div>
+  </section>
+
+  <!-- Visi & Misi -->
+  <section id="visimisi" class="card reveal">
+    <h3>Visi & Misi Prodi Ilmu Komputer</h3>
+    <h4>Visi</h4>
+    <p>Menjadi program studi unggul dalam pengembangan teknologi informasi yang berintegritas, inovatif, dan berlandaskan nilai-nilai Kristiani.</p>
+    <h4>Misi</h4>
+    <ul>
+      <li>Menyelenggarakan pendidikan Ilmu Komputer yang relevan dengan kebutuhan zaman.</li>
+      <li>Mengembangkan penelitian berbasis teknologi informasi.</li>
+      <li>Meningkatkan pengabdian masyarakat melalui inovasi digital.</li>
+      <li>Membentuk lulusan berkarakter, profesional, dan bermoral.</li>
+    </ul>
+  </section>
+
+  <!-- Kontak -->
+  <section id="kontak" class="card reveal-zoom">
+    <h3>Kontak & Pendaftaran</h3>
+    <div class="row">
+      <div class="col-8">
+        <p><strong>Program Studi Ilmu Komputer — IAKN Tarutung</strong></p>
+        <p>Email: <a href="mailto:ilkom@iakn-tarutung.ac.id">ilkom@iakn-tarutung.ac.id</a></p>
+        <p>Telepon: 0895-3235-35748</p>
+        <p>Alamat: Jl. Raya Tarutung - Sipirok, Sumatera Utara</p>
+
+        <h4>Form Pendaftaran Singkat</h4>
+        <form id="contactForm" onsubmit="event.preventDefault(); alert('Terima kasih! Form dikirim (demo).');">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <input required placeholder="Nama" style="padding:10px;border-radius:8px;border:1px solid #e5e7eb" />
+            <input required placeholder="Email" type="email" style="padding:10px;border-radius:8px;border:1px solid #e5e7eb" />
+          </div>
+          <textarea required placeholder="Pesan / Minat Program" style="width:100%;margin-top:8px;padding:10px;border-radius:8px;border:1px solid #e5e7eb"></textarea>
+          <button class="btn" style="margin-top:8px">Kirim</button>
+        </form>
+      </div>
+
+      <div class="col-4">
+        <div style="background:linear-gradient(180deg,var(--primary),#12346b);padding:14px;border-radius:12px;color:white">
+          <h4>Peta & Jam Kerja</h4>
+          <p>Senin - Jumat: 08.00 - 16.00</p>
+          <p>Sabtu: 08.00 - 12.00</p>
+          <a class="btn" href="#" style="display:inline-block;margin-top:8px">Petunjuk Arah</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div> <!-- /wrap -->
+
+<!-- Gallery Modal -->
+<div id="modal" class="modal" role="dialog" aria-hidden="true">
+  <div class="box">
+    <img src="" alt="Preview" id="modalImg">
+  </div>
+</div>
+
+<button id="backTop" title="Kembali ke atas"><i class="fa fa-arrow-up"></i></button>
+<div class="watermark">Prodi Ilmu Komputer · IAKN Tarutung</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4 style="color:var(--accent)">Prodi Ilmu Komputer</h4>
+      <p class="muted">IAKN Tarutung — Mencetak profesional IT yang beretika dan berkarakter.</p>
+      <div style="margin-top:8px" class="social">
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+
+    <div>
+      <h4 style="color:var(--accent)">Program Unggulan</h4>
+      <ul style="list-style:none;padding-left:0">
+        <li>AI & Machine Learning</li>
+        <li>Internet of Things (IoT)</li>
+        <li>Data Science & Big Data</li>
+        <li>Keamanan Siber</li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 style="color:var(--accent)">Kontak</h4>
+      <p>Email: ilkom@iakn-tarutung.ac.id</p>
+      <p>Tel: 0895-3235-35748</p>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:18px;color:rgba(255,255,255,0.6)">© 2025 Prodi Ilmu Komputer — IAKN Tarutung</div>
+</footer>
+
+<script>
+/* =========================
+   Basic interactive scripts
+   ========================= */
+
+document.addEventListener('DOMContentLoaded', function(){
+
+  // 1) Hide loading screen after resources ready (simulate small delay)
+  setTimeout(()=>{ document.getElementById('loading').style.display='none'; }, 900);
+
+  // 2) Auto dark mode based on local time (18:00 - 06:00 => dark)
+  const applyAutoMode = () => {
+    const hr = new Date().getHours();
+    if(hr >=18 || hr < 6){ document.body.classList.add('dark') } else { document.body.classList.remove('dark') }
+  };
+  // initialize
+  applyAutoMode();
+
+  // toggle auto mode button (user visible)
+  const toggleAutoBtn = document.getElementById('toggleAuto');
+  toggleAutoBtn.addEventListener('click', ()=>{
+    alert('Auto mode: mengatur dark berdasarkan jam setempat (18:00-06:00). Anda dapat mengubah manual dengan tombol Mode.');
+  });
+
+  // 3) Manual dark toggle
+  document.getElementById('toggleDark').addEventListener('click', ()=>{
+    document.body.classList.toggle('dark');
+  });
+
+  // 4) Back to top button
+  const backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', ()=>{
+    if(window.scrollY > 400) backTop.style.display = 'block'; else backTop.style.display='none';
+  });
+  backTop.addEventListener('click', ()=> window.scrollTo({top:0,behavior:'smooth'}));
+
+  // 5) IntersectionObserver for reveal animations
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('active');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold: .12});
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-zoom, .feature, .yt-card').forEach(el=>{
+    io.observe(el);
+  });
+
+  // 6) Gallery modal
+  const modal = document.getElementById('modal');
+  const modalImg = document.getElementById('modalImg');
+  document.querySelectorAll('.gallery img').forEach(img=>{
+    img.addEventListener('click', (e)=>{
+      modalImg.src = e.currentTarget.dataset.full || e.currentTarget.src;
+      modal.style.display = 'flex';
+      modal.setAttribute('aria-hidden','false');
+    });
+  });
+  modal.addEventListener('click', ()=>{ modal.style.display='none'; modal.setAttribute('aria-hidden','true'); });
+
+  // 7) Simple smooth scroll for internal links
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', function(e){
+      const target = document.querySelector(this.getAttribute('href'));
+      if(target){
+        e.preventDefault();
+        const y = target.getBoundingClientRect().top + window.scrollY - 70;
+        window.scrollTo({top:y,behavior:'smooth'});
+      }
+    });
+  });
+
+  // 8) Replace hero video placeholder when clicked (non-auto)
+  // Already using iframe src placeholders; if you want clickable thumbnail -> implement later.
+
+  // 9) Accessible keyboard close for modal
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape') { modal.style.display='none'; modal.setAttribute('aria-hidden','true'); }
+  });
+
+  // 10) Optional: Lazy load YouTube iframes to reduce initial load (defer loading until visible)
+  const lazyIframes = document.querySelectorAll('.yt-card iframe');
+  const ifObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(ent=>{
+      if(ent.isIntersecting){
+        const src = ent.target.getAttribute('src');
+        if(src && src.includes('VIDEO_ID')) {
+          // placeholder contains VIDEO_ID — developer should replace with real IDs
+        }
+        // Unobserve
+        ifObserver.unobserve(ent.target);
+      }
+    });
+  }, {threshold:.25});
+  lazyIframes.forEach(i=>ifObserver.observe(i));
+
+  // 11) Small UX: show tooltip for watermark click disabled
+  document.querySelectorAll('.watermark').forEach(w=>{
+    w.addEventListener('click', ()=>alert('Website resmi Prodi Ilmu Komputer — IAKN Tarutung'));
+  });
+
+}); // DOMContentLoaded
+</script>
+</body>
+</html>
